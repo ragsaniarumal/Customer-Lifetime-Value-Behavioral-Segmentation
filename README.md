@@ -1,0 +1,45 @@
+# Customer Lifetime Value & Behavioral Segmentation
+
+A reproducible retail-analytics project for turning transaction data into customer-level behavioral features, retention cohorts, RFM segments, and probabilistic customer lifetime value estimates.
+
+The main dataset is **UCI Online Retail II**, a two-year UK retail transaction dataset containing **1,067,371 rows**. Raw third-party data is not committed to this repository.
+
+## Core workflow
+
+```text
+raw transactions
+      |
+      v
+cleaning + cancellation handling
+      |
+      +--> SQLite customer mart
+      |
+      +--> cohort retention
+      |
+      +--> RFM features --> K-Means segmentation --> statistical validation
+      |
+      +--> BG/NBD + Gamma-Gamma CLV (optional)
+```
+
+## Quick start
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
+python scripts/make_smoke_data.py --output data/processed/smoke_transactions.csv
+python scripts/run_pipeline.py --input data/processed/smoke_transactions.csv --output reports/smoke
+```
+
+For probabilistic CLV modeling:
+
+```bash
+python -m pip install -e ".[clv]"
+```
+
+The smoke dataset is deterministic and exists only to validate the pipeline. Its metrics are not reported as results on UCI Online Retail II.
+
+## Dataset
+
+Chen, D. (2012). **Online Retail II**. UCI Machine Learning Repository. DOI: `10.24432/C5CG6D`.
+
+Official dataset page: `https://archive.ics.uci.edu/dataset/502/online+retail+ii`
