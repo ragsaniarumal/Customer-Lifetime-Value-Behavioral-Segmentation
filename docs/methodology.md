@@ -1,0 +1,21 @@
+# Methodology
+
+## 1. Transaction preparation
+
+The project standardizes the Online Retail II schema, removes rows without customer IDs, excludes cancellation invoices, filters non-positive quantity or unit price, parses invoice timestamps, and calculates line revenue.
+
+## 2. SQL customer mart
+
+The analytical mart aggregates line items to invoices and invoices to customers. It exposes order count, item volume, total revenue, average order value, and first/last purchase dates.
+
+## 3. Cohort analysis
+
+Each customer is assigned to the month of their first observed purchase. Monthly retention is computed as the fraction of the original cohort active in each subsequent month.
+
+## 4. RFM analysis
+
+- **Recency:** days since last purchase relative to the analysis date.
+- **Frequency:** distinct completed invoices.
+- **Monetary:** total observed revenue.
+
+RFM quintile scores are included for interpretable customer profiling, while continuous transformed RFM features are used for clustering.

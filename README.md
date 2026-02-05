@@ -47,3 +47,12 @@ Official dataset page: `https://archive.ics.uci.edu/dataset/502/online+retail+ii
 ## Data preparation and SQL mart
 
 The cleaning stage removes missing customer IDs, cancellations, non-positive quantities/prices, standardizes timestamps, and derives line revenue. A SQLite analytical mart aggregates invoice-level activity into customer-level order count, revenue, first/last purchase, item volume, and average order value.
+
+## Behavioral analytics
+
+The pipeline computes:
+
+- RFM features and quintile scores
+- monthly acquisition cohorts and retention matrices
+- repeat-purchase and revenue concentration summaries
+- customer-level tables suitable for segmentation and CLV modeling
