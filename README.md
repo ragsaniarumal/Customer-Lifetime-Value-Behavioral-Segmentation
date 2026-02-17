@@ -56,3 +56,7 @@ The pipeline computes:
 - monthly acquisition cohorts and retention matrices
 - repeat-purchase and revenue concentration summaries
 - customer-level tables suitable for segmentation and CLV modeling
+
+## Segmentation validation
+
+Continuous RFM features are log-transformed and standardized before K-Means clustering. Candidate values of `k` are compared using **silhouette**, **Calinski-Harabasz**, and **Davies-Bouldin** metrics. A multi-seed **Adjusted Rand Index (ARI)** check measures clustering stability. Segment separation is additionally summarized with **ANOVA and eta-squared effect sizes**.
