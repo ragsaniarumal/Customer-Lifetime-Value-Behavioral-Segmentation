@@ -60,3 +60,9 @@ The pipeline computes:
 ## Segmentation validation
 
 Continuous RFM features are log-transformed and standardized before K-Means clustering. Candidate values of `k` are compared using **silhouette**, **Calinski-Harabasz**, and **Davies-Bouldin** metrics. A multi-seed **Adjusted Rand Index (ARI)** check measures clustering stability. Segment separation is additionally summarized with **ANOVA and eta-squared effect sizes**.
+
+## Customer lifetime value
+
+An optional `lifetimes` implementation fits **BG/NBD + Gamma-Gamma** to non-contractual repeat-purchase behavior and produces expected purchases, expected order value, and discounted CLV. Local results can be compared with published Online Retail II references stored in `experiments/published_benchmarks.json`.
+
+Published metrics are labeled as references and are never presented as locally reproduced scores unless the same preprocessing and split are actually rerun.

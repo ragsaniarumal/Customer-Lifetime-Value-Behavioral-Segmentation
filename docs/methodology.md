@@ -19,3 +19,9 @@ Each customer is assigned to the month of their first observed purchase. Monthly
 - **Monetary:** total observed revenue.
 
 RFM quintile scores are included for interpretable customer profiling, while continuous transformed RFM features are used for clustering.
+
+## 5. Probabilistic CLV
+
+The optional CLV stage uses BG/NBD for repeat-purchase frequency and Gamma-Gamma for conditional order value. Line items are first aggregated to invoice-level spend. The model returns expected future purchases, expected average order value, and discounted CLV.
+
+For honest benchmarking, local outputs are kept separate from published reference metrics.

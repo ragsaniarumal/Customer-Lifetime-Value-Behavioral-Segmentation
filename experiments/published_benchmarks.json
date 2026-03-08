@@ -1,0 +1,34 @@
+{
+  "uci_online_retail_ii": {
+    "instances": 1067371,
+    "period": "2009-12-01 to 2011-12-09",
+    "doi": "10.24432/C5CG6D",
+    "note": "Official dataset scale; not a model result."
+  },
+  "hassan_2026_segmentation_preprint": {
+    "transactions_after_preparation": 136571,
+    "customers": 3800,
+    "selected_k": 4,
+    "silhouette": 0.4767,
+    "calinski_harabasz": 1987,
+    "ari_20_seed": 0.997,
+    "anova_eta_squared_min": 0.7581,
+    "anova_eta_squared_max": 0.9176,
+    "anova_p": "<0.001",
+    "loyal_premium_share_pct": 15.2,
+    "loyal_premium_mean_12m_clv_gbp": 441,
+    "dormant_at_risk_mean_12m_clv_gbp": 3,
+    "source": "SSRN 6836558",
+    "note": "Published reference values from a 2026 preprint; not claimed as this repository's reproduced results."
+  },
+  "applied_sciences_2026_clv": {
+    "customers": 4026,
+    "zero_spending_rate_pct": 62.5,
+    "bgnbd_gamma_gamma_r2": 0.395,
+    "bgnbd_gamma_gamma_mae": 391.08,
+    "bgnbd_gamma_gamma_rmse": 1455.88,
+    "two_stage_catboost_r2": 0.522,
+    "source": "Applied Sciences 2026, 16(13), 6550",
+    "note": "Peer-reviewed reference benchmark on UCI Online Retail II; values depend on that paper's exact split and preprocessing."
+  }
+}
