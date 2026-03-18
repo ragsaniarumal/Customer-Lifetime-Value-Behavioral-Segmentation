@@ -66,3 +66,18 @@ Continuous RFM features are log-transformed and standardized before K-Means clus
 An optional `lifetimes` implementation fits **BG/NBD + Gamma-Gamma** to non-contractual repeat-purchase behavior and produces expected purchases, expected order value, and discounted CLV. Local results can be compared with published Online Retail II references stored in `experiments/published_benchmarks.json`.
 
 Published metrics are labeled as references and are never presented as locally reproduced scores unless the same preprocessing and split are actually rerun.
+
+## Run on UCI Online Retail II
+
+```bash
+python scripts/download_uci.py --output-dir data/raw
+python scripts/run_pipeline.py \
+  --input data/raw/online_retail_II.xlsx \
+  --output reports/uci_run
+```
+
+The Excel workbook contains multiple periods/sheets in some distributions. If you want to reproduce a particular paper, use the same sheet/date window and preprocessing described by that paper rather than assuming every published metric is directly comparable.
+
+## Outputs
+
+A pipeline run writes cleaned transactions, a SQLite customer mart, RFM/customer segments, cluster diagnostics, ANOVA/effect-size results, cohort retention, segment profiles, and a compact JSON summary.
