@@ -81,3 +81,30 @@ The Excel workbook contains multiple periods/sheets in some distributions. If yo
 ## Outputs
 
 A pipeline run writes cleaned transactions, a SQLite customer mart, RFM/customer segments, cluster diagnostics, ANOVA/effect-size results, cohort retention, segment profiles, and a compact JSON summary.
+
+## Repository layout
+
+```text
+.
+├── configs/
+├── data/
+├── docs/
+├── experiments/
+├── notebooks/
+├── scripts/
+├── sql/
+├── src/customer_value/
+└── tests/
+```
+
+## Reproducibility
+
+Automated tests use small local fixtures and require no external dataset. The smoke generator is deterministic with seed 42. Full-data scores are written only when the official UCI file is supplied and are kept separate from published reference metrics.
+
+## Limitations
+
+See `docs/limitations.md` for modeling assumptions, cancellation handling, clustering caveats, and comparability limits for published benchmarks.
+
+## EDA and visualization
+
+The project reports customer/order counts, repeat-purchase rate, order-value summaries, monthly active customers, and top-20% customer revenue concentration. Pipeline runs also export a cohort-retention heatmap and segment-profile chart for exploratory analysis.

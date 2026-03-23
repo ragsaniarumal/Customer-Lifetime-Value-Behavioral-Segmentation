@@ -1,0 +1,17 @@
+{
+  "rows": 1027,
+  "customers": 120,
+  "invoices": 522,
+  "revenue": 88824.81,
+  "start": "2010-01-16T09:53:00",
+  "end": "2011-11-23T11:37:00",
+  "segmentation": {
+    "selected_k": 2,
+    "silhouette": 0.4760810763358999,
+    "calinski_harabasz": 166.53176210180948,
+    "davies_bouldin": 0.748609129185206,
+    "mean_ari": 1.0,
+    "min_ari": 1.0,
+    "comparisons": 190
+  }
+}

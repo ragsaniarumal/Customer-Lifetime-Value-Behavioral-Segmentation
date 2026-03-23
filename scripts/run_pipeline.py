@@ -8,11 +8,13 @@ from pathlib import Path
 from customer_value.cleaning import clean_transactions
 from customer_value.cohort import cohort_retention
 from customer_value.io import read_transactions
+from customer_value.eda import business_eda
 from customer_value.reporting import dataset_summary, save_json
 from customer_value.rfm import add_rfm_scores, build_rfm
 from customer_value.segmentation import clustering_stability, fit_kmeans_segments, segment_profiles
 from customer_value.sql_mart import build_sqlite_mart
 from customer_value.statistics import validate_segment_separation
+from customer_value.visualization import plot_cohort_retention, plot_segment_profiles
 
 
 def main() -> None:
@@ -45,7 +47,11 @@ def main() -> None:
     stats.to_csv(out / "segment_anova.csv", index=False)
     retention.to_csv(out / "cohort_retention.csv")
 
+    plot_segment_profiles(result.customers, out / "segment_profiles.png")
+    plot_cohort_retention(retention, out / "cohort_retention.png")
+
     summary = dataset_summary(tx)
+    summary["eda"] = business_eda(tx)
     summary["segmentation"] = {
         "selected_k": result.selected_k,
         "silhouette": result.silhouette,

@@ -25,3 +25,7 @@ RFM quintile scores are included for interpretable customer profiling, while con
 The optional CLV stage uses BG/NBD for repeat-purchase frequency and Gamma-Gamma for conditional order value. Line items are first aggregated to invoice-level spend. The model returns expected future purchases, expected average order value, and discounted CLV.
 
 For honest benchmarking, local outputs are kept separate from published reference metrics.
+
+## 6. Exploratory and business analysis
+
+The reporting layer measures order-value distribution, repeat-customer rate, monthly active customers, and customer revenue concentration. These summaries complement model metrics with interpretable business context.
