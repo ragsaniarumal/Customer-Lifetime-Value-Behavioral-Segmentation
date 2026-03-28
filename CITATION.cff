@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Customer Lifetime Value & Behavioral Segmentation"
+message: "If you reuse this code, cite the repository and the original UCI Online Retail II dataset."
+type: software
+authors:
+  - family-names: "Ragsania"
+    given-names: "Rumal"
+version: 1.0.0
+date-released: 2026-03-28
+license: MIT
